@@ -1,0 +1,12 @@
+[Unit]
+Description=ierga Scheduled Encrypted Recovery Backup Timer
+Documentation=https://github.com/ierga/ierga-validator-toolkit
+
+[Timer]
+OnCalendar=*-*-* 04:30:00
+Persistent=true
+AccuracySec=1min
+Unit=ierga-backup.service
+
+[Install]
+WantedBy=timers.target
