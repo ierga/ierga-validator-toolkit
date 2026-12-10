@@ -1,0 +1,95 @@
+# ierga Validator Toolkit
+# Encrypted Backup Manifest Example
+# License: MIT
+#
+# Copy to:
+# /home/genlayer/.config/genlayer-backup/manifest.txt
+#
+# All entries must be relative to GENLAYER_BACKUP_SOURCE_DIR.
+# Default source directory: /home/genlayer
+#
+# Review and customize this manifest before use.
+# Uncomment only entries required by your deployment.
+#
+# ==========================================
+# VALIDATOR CONFIGURATION
+# ==========================================
+
+# genlayer-node/clarke/configs/node/config.yaml
+# genlayer-node/clarke/configs/node/protocol-manifest.json
+
+# ==========================================
+# VALIDATOR OPERATIONAL CONFIGURATION
+# ==========================================
+
+# .config/genlayer/start-node.sh
+# .config/genlayer/load-env.sh
+
+# ==========================================
+# GENVM CONFIGURATION
+# ==========================================
+
+# genlayer-node/clarke/opt/genvm/current/config/genvm-module-llm.yaml
+
+# ==========================================
+# MONITORING CONFIGURATION
+# ==========================================
+
+# genlayer-node/clarke/docker-compose.yaml
+# genlayer-node/clarke/alloy-config.river
+# genlayer-node/clarke/alloy-healthcheck.sh
+
+# ==========================================
+# SENSITIVE RECOVERY MATERIAL
+# ==========================================
+#
+# Include only after reviewing security requirements.
+# These entries may contain sensitive credentials.
+# Never upload their actual contents to GitHub.
+
+# .config/genlayer/secrets
+# genlayer-node/clarke/data/node/keystore
+# genlayer-node/clarke/.env
+
+# ==========================================
+# MANIFEST REQUIREMENTS
+# ==========================================
+#
+# 1. Every enabled entry must exist.
+# 2. Use relative paths only.
+# 3. Do not use parent directory traversal.
+# 4. Do not use symbolic links as manifest entries.
+# 5. Do not include duplicate entries.
+# 6. Do not include the backup destination.
+# 7. Do not use wildcard expressions.
+# 8. Enable at least one valid entry.
+# 9. Set manifest permissions to 600.
+# 10. Ensure ownership matches the executing user.
+#
+# ==========================================
+# EXCLUDED DATA
+# ==========================================
+#
+# Avoid including:
+#
+# - Live validator databases
+# - Large snapshot directories
+# - Temporary files
+# - Unnecessary logs
+# - Existing encrypted backup archives
+# - Private age recovery identities
+#
+# ==========================================
+# RECOVERY LIMITATIONS
+# ==========================================
+#
+# This example is not a complete disaster recovery inventory.
+#
+# Systemd units, host-bound credentials and host-specific
+# configuration may require separate recovery procedures.
+#
+# Review nested directory contents before including them.
+# Keep recovery identities securely offline.
+# Verify decryption and restoration independently.
+#
+# Never publish actual validator recovery material.
