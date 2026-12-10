@@ -1,0 +1,12 @@
+[Unit]
+Description=ierga GenLayer Validator Watchdog Timer
+Documentation=https://github.com/ierga/ierga-validator-toolkit
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+AccuracySec=15s
+Unit=ierga-watchdog.service
+
+[Install]
+WantedBy=timers.target
