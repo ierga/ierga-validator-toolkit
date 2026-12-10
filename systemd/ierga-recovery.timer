@@ -1,0 +1,13 @@
+[Unit]
+Description=ierga Automatic Snapshot Recovery Timer
+Documentation=https://github.com/ierga/ierga-validator-toolkit
+
+[Timer]
+OnBootSec=10min
+OnCalendar=*-*-* 03..23:15:00
+Persistent=true
+AccuracySec=1min
+Unit=ierga-recovery.service
+
+[Install]
+WantedBy=timers.target
