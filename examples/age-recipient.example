@@ -1,0 +1,76 @@
+# ierga Validator Toolkit
+# Age Encryption Recipient Configuration Example
+# License: MIT
+#
+# Copy to:
+# /home/genlayer/.config/genlayer-backup/recipient.txt
+#
+# This file must contain public age encryption recipients.
+# Never include private age identities in this file.
+#
+# ==========================================
+# GENERATING AN ENCRYPTION IDENTITY
+# ==========================================
+#
+# Generate a recovery identity on a trusted offline system:
+#
+# umask 077
+# age-keygen -o recovery-identity.txt
+#
+# Extract the public recipient:
+#
+# age-keygen -y recovery-identity.txt > recipient.txt
+#
+# Transfer only recipient.txt to the validator.
+# Keep recovery-identity.txt securely offline.
+#
+# ==========================================
+# RECIPIENT CONFIGURATION
+# ==========================================
+#
+# Insert one valid native age public recipient per line.
+#
+# Example format (placeholder, not a valid recipient):
+#
+# age1YOUR_PUBLIC_RECIPIENT_HERE
+#
+# Multiple public recipients are supported.
+# Each corresponding private identity can independently
+# decrypt the resulting backup.
+#
+# ==========================================
+# FILE PERMISSIONS
+# ==========================================
+#
+# The recipient file must be owned by the executing user.
+#
+# chmod 600 recipient.txt
+#
+# ==========================================
+# SECURITY REQUIREMENTS
+# ==========================================
+#
+# - Use trusted native age public recipients.
+# - Never store private identities on the validator.
+# - Never publish private identities to GitHub.
+# - Maintain secure offline copies of recovery identities.
+# - Verify decryption using a synthetic backup first.
+# - Verify encrypted archive checksums independently.
+# - Keep encrypted backups on separate storage.
+# - Review recipients before creating backups.
+#
+# ==========================================
+# RECOVERY LIMITATIONS
+# ==========================================
+#
+# Losing all corresponding private identities makes
+# encrypted backups unrecoverable.
+#
+# Changing recipients does not change the encryption
+# of previously created backups.
+#
+# Successful encryption and checksum verification
+# do not prove complete disaster recovery readiness.
+#
+# This example intentionally contains no active recipient.
+# Configure a valid public recipient before use.
