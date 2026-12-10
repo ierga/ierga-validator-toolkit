@@ -1,0 +1,52 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Secrets and credentials
+secrets/
+credentials/
+keystore/
+*.key
+*.pem
+*.age
+*.agekey
+*.cred
+*.token
+*password*
+*private-key*
+*operator-keystore*
+*operator-retry*
+
+# Private node configurations
+config.yaml
+genvm-module-llm.yaml
+
+# Node data and backups
+data/
+backups/
+snapshots/
+*.db
+*.sqlite
+*.tar.gz
+*.zip
+*.partial
+
+# Logs
+logs/
+*.log
+
+# Local configuration
+.config/
+.wslconfig
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Development files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
