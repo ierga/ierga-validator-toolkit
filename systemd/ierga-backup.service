@@ -1,0 +1,30 @@
+[Unit]
+Description=ierga Encrypted Validator Recovery Backup
+Documentation=https://github.com/ierga/ierga-validator-toolkit
+
+[Service]
+Type=oneshot
+User=genlayer
+Group=genlayer
+
+Environment=HOME=/home/genlayer
+Environment=GENLAYER_BACKUP_SOURCE_DIR=/home/genlayer
+Environment=GENLAYER_BACKUP_DIR=/home/genlayer/genlayer-backups
+Environment=GENLAYER_BACKUP_RECIPIENT_FILE=/home/genlayer/.config/genlayer-backup/recipient.txt
+Environment=GENLAYER_BACKUP_MANIFEST=/home/genlayer/.config/genlayer-backup/manifest.txt
+
+ExecStart=/bin/bash /opt/ierga-validator-toolkit/scripts/create-encrypted-backup.sh
+
+UMask=0077
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+TimeoutStartSec=30min
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/genlayer/genlayer-backups
+
+StandardOutput=journal
+StandardError=journal
